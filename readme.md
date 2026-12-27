@@ -31,7 +31,7 @@
 - `/highlight/*` — 사용자 스와이프 행동(보관/보류/삭제) 기록, 관심 태그 기반 개인화 하이라이트 폴더 정렬
 - `/user/preferences` — 온보딩 시 선택한 관심 태그 저장/조회, AI 태그와의 매핑 테이블 설계
 
-**프론트엔드**: 피그마 디자인 시안을 기반으로 앱의 전체 화면을 AI 도구의 도움을 받아 직접 구현했습니다. 필요한 부분은 피그마 디자인을 직접 수정하며 진행했습니다. (프론트엔드-백엔드 연동은 박채영 담당)
+**프론트엔드**: 화면 디자인과 구현을 대부분 맡았습니다. 피그마 디자인 시안을 기반으로 AI 도구의 도움을 받아 구현했고, 필요한 부분은 피그마 디자인을 직접 수정하며 진행했습니다. (서버·AI·로그인 연동은 박채영 담당)
 
 ## 🔑 핵심 기능
 
@@ -58,7 +58,7 @@
      ├─ /user/preferences   → 관심 태그 저장/조회
      ├─ /auth               → AWS Cognito 기반 로그인
      └─ AWS SDK
-          └─ DynamoDB (분류결과, HighlightActions, Userpreferences 등)
+          └─ DynamoDB (PhotoTags, HighlightActions, Userpreferences 등)
      │
      ▼
 [Flutter App] ← API로 메타데이터 조회 → 로컬 사진과 매칭해 표시
@@ -79,6 +79,13 @@
 ## 📁 DynamoDB 테이블 구조 (본인 담당 영역)
 
 ```
+PhotoTags (분류 결과)
+ ├─ userId, photoId
+ ├─ folder: 분류된 폴더
+ ├─ tags: AI 태그 (예: blurry, low_score)
+ ├─ contentTags: String Set (예: ["동물", "여행"])
+ └─ timestamp
+
 HighlightActions
  ├─ userId (PK), photoId (SK)
  ├─ action: 'archived' | 'deferred' | 'deleted'
